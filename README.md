@@ -27,6 +27,17 @@ Modes: **Kryptex PPS+ (Pearl or Bitcoin payout)**, **HeroMiners / LuckyPool**, *
 - **One window dashboard.** Speed, accepted shares, temps, power, efficiency, luck, earnings estimate.
 - **Safety first.** Stops a card at its temperature limit (80 °C default).
 
+## New in 3.3.2 (Windows)
+
+- **A little faster**: RTX 5070 Ti at the same clock, **212.69 → 213.07 TH/s** on the built-in benchmark.
+- **Less wasted work** at new blocks and pool job changes. It doesn't show in a benchmark but adds up when mining live.
+- **Layout menu**: Cockpit, Hero, Sidebar, Mini and Fleet, plus a shorter top bar.
+- **Fleet View** (off until you turn it on): all your RulMiner PCs on your home network in one window, plus Kryptex per-worker numbers. View-only. See the FAQ for what it opens.
+- **Smoother fee switch**: same 0.5% fee, and your own pool connection no longer drops at the switch. The fee count survives a restart.
+- **Freeze recovery fixed**: after a freeze RulMiner comes back at stock clocks by itself, even after a slow restart.
+
+Linux/HiveOS stays on 3.3.0 for now.
+
 ## New in 3.3
 
 - **Freeze protection**: a frozen card (100% busy, no work finished, no error) is caught within seconds and RulMiner restarts. On Windows it comes back at stock clocks, resumes your mode, and keeps that card's saved tune off until you save a lower one; on HiveOS the restart uses your OC profile. 3 freezes in 5 minutes and it stops and tells you. Frozen cards show "Stalled" and 0 TH/s, never an old number. (Tested with forced freezes; a real driver-level freeze wasn't reproduced.)
@@ -75,6 +86,7 @@ Full results, power tests and long runs: **[BENCHMARKS.md](BENCHMARKS.md)**. You
 - **The pool you pick**, to mine (for Quantus: Kryptex's Quantus pool). LuckyPool's connection is unencrypted (its encrypted port uses a certificate Windows doesn't trust, and RulMiner never turns certificate checks off); the others use TLS.
 - **That same pool's stats page** (Kryptex, HeroMiners or LuckyPool), for the dashboard's "pool credited" numbers. It sends your wallet or account address, which that pool already has from your login. Turn it off with `RULMINER_NO_POOL_STATS=1`.
 - **The Pearl price** from Coinbase (CoinGecko as backup), every 2 minutes, for the earnings estimate. Nothing about you is sent. Turn it off with `RULMINER_NO_PRICE=1`.
+- **Only if you turn on Fleet View** (Windows, 3.3.2+): your other RulMiner PCs on the same home network (UDP port 4782 to find them, TCP port 4781 for view-only answers to PCs with your pairing code). Off by default; with it off nothing is opened to your network. When Windows Firewall asks, allow **Private** networks only. The numbers aren't encrypted, so only use it on a network you trust.
 
 Nothing else: no telemetry, no update checks, no web fonts.
 
@@ -93,3 +105,4 @@ Nothing else: no telemetry, no update checks, no web fonts.
 ## License
 
 RulMiner is free to use under the terms in `LICENSE.txt` (no modified or redistributed builds). Third-party notices: `THIRD-PARTY-LICENSES.txt`.
+
