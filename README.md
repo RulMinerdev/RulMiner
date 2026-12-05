@@ -2,7 +2,9 @@
 
 **Pearl (PRL) GPU miner for NVIDIA RTX 50-series (Blackwell) cards. Windows and HiveOS/Linux. 0.5% dev fee. Built-in card tuning.**
 
-![Windows](https://img.shields.io/badge/Windows-10%2F11-blue) ![HiveOS](https://img.shields.io/badge/HiveOS%20%2F%20Linux-Ubuntu%2022.04%2B-orange) ![NVIDIA](https://img.shields.io/badge/NVIDIA-RTX%2050--series-76b900) ![Fee](https://img.shields.io/badge/dev%20fee-0.5%25-red)
+![Windows](https://img.shields.io/badge/Windows-10%2F11-blue) ![HiveOS](https://img.shields.io/badge/HiveOS%20%2F%20Linux-Ubuntu%2022.04%2B-orange) ![NVIDIA](https://img.shields.io/badge/NVIDIA-RTX%2050--series-76b900) ![Fee](https://img.shields.io/badge/dev%20fee-0.5%25-red) [![Discord](https://img.shields.io/badge/Discord-join-5865F2?logo=discord&logoColor=white)](https://discord.gg/bYCbn25QGA)
+
+**Help, tuning tips and Pearl chat: [join the RulMiner Discord](https://discord.gg/bYCbn25QGA).**
 
 ## Download
 
