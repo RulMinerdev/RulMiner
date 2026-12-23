@@ -14,7 +14,7 @@ Windows 11, NVIDIA 621.x drivers, HeroMiners, INT8 Pearl. Speed is what the mine
 | RTX 5060, 3.6.0 | lock 3130, +475, memory 7001, fan 80% (automatic tuning sets 75%) | 95.3 TH/s | 131 W | 726 GH/W |
 | 5x RTX 5060 Ti, 3.6.0 | lock 3130, +475, memory 7001, fan 75% | 573.3 TH/s | 677 W | 847 GH/W |
 
-- The 5070 Ti ran with Lite's default power save (15 mV lower on its second voltage). All other cards ran at normal voltage.
+- The 5070 Ti ran with Lite's default power save on. The other cards ran without it.
 - The same model can draw quite different power: our RTX 5060 Ti cards draw about 129 to 156 W at the same clocks and almost the same speed.
 - Not every card can hold +475. Automatic tuning (optional, off by default) goes lower by itself if a card has trouble.
 
