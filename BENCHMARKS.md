@@ -1,8 +1,31 @@
 # RulMiner benchmarks
 
-Real numbers from our own cards, mining Pearl on the Kryptex pool (November 2026, RulMiner 3.1.0, Windows 11, NVIDIA 621.x drivers). Your results depend on the card model, cooling, room temperature, driver and settings.
+Real numbers from our own cards. Your results depend on the card, cooling, room temperature, driver and settings.
 
-## What changed in 3.1
+## RulMiner Lite 3.6.0 (December 2026)
+
+Windows 11, NVIDIA 621.x drivers, HeroMiners, INT8 Pearl. Speed is what the miner reports; power is what the cards report (not wall power).
+
+| Card | Settings | Speed | Card power | Efficiency |
+|---|---|---|---|---|
+| RTX 5070 Ti, 3.5.0 | lock 3000, +475, memory 810, fan 75% | 212.5 TH/s | 242 W | 878 GH/W |
+| **RTX 5070 Ti, 3.6.0** | same | **213.1 TH/s** | **232 W** | **917 GH/W** |
+| RTX 5060 Ti, 3.6.0 | lock 3130, +475, memory 7001, fan 75% | around 115 TH/s, depending on your clocks | 129-156 W | |
+| RTX 5060, 3.6.0 | lock 3130, +475, memory 7001, fan 80% (automatic tuning sets 75%) | 95.3 TH/s | 131 W | 726 GH/W |
+| 5x RTX 5060 Ti, 3.6.0 | lock 3130, +475, memory 7001, fan 75% | 573.3 TH/s | 677 W | 847 GH/W |
+
+- The 5070 Ti ran with Lite's default power save (15 mV lower on its second voltage). All other cards ran at normal voltage.
+- The same model can draw quite different power: our RTX 5060 Ti cards draw about 129 to 156 W at the same clocks and almost the same speed.
+- Not every card can hold +475. Automatic tuning (optional, off by default) goes lower by itself if a card has trouble.
+
+**Everything below is from RulMiner 3.0 and 3.1 (November 2026)** and is kept for reference. Speeds, fees and versions of other miners have changed since then.
+
+---
+
+## RulMiner 3.1 (November 2026)
+
+Mining Pearl on the Kryptex pool, RulMiner 3.1.0, Windows 11, NVIDIA 621.x drivers.
+### What changed in 3.1
 
 RulMiner 3.1 runs a new hand-written kernel on RTX 50-series cards (based on llmjob's open-source sm_120 fold, MIT license; see THIRD-PARTY-LICENSES.txt). Every result it produces is still checked against Pearl's official verifier before a share is sent. Same card, same settings, 60-second benchmarks:
 
@@ -15,7 +38,7 @@ RulMiner 3.1 runs a new hand-written kernel on RTX 50-series cards (based on llm
 
 The new kernel reaches about 99% of the card's INT8 tensor throughput at its clock (tensor operations per clock × number of SMs; the 3.0 kernel reached 94%), so speed now follows the core clock almost exactly. On our 3-card 5060 Ti / 5060 rig the gain was about +4%.
 
-## Summary (miner-reported speed, RulMiner 3.1)
+### Summary (miner-reported speed, RulMiner 3.1)
 
 | Card | Settings | Speed | Board power | Efficiency |
 |---|---|---|---|---|
@@ -26,11 +49,11 @@ The new kernel reaches about 99% of the card's INT8 tensor throughput at its clo
 | RTX 5060 | lock 3100 MHz, +400 MHz, 145 W limit | **94.5 TH/s** | 145 W | ~650 GH/W |
 | RTX 5060 | lock 3100 MHz, +400 MHz, 125 W limit | 90.5 TH/s | 125 W | ~720 GH/W |
 
-The tuned rows are our own cards. Offsets of +400 to +500 MHz are not safe on every chip: start lower, or let **Find my best settings** test your card (it checks every setting against the official verifier before showing it). The tuner's built-in suggestions stay at the more conservative settings from 3.0.
+The tuned rows are our own cards. Offsets of +400 to +500 MHz are not safe on every chip: start lower, or let **Find my best settings** (full app only) test your card (it checks every setting against the official verifier before showing it). The tuner's built-in suggestions stay at the more conservative settings from 3.0.
 
 With a clock lock and a high offset the 5070 Ti only draws ~245 W, so its power limit (250-300 W) no longer changes the speed. On the 5060 the 145 W limit is the ceiling: 150 W added nothing, and 125 W gives up 4% speed for 14% less power.
 
-## Versus other miners (RTX 5070 Ti, same settings)
+### Versus other miners (RTX 5070 Ti, same settings)
 
 One card (our RTX 5070 Ti), lock 3000 MHz, +499 MHz, memory 810 MHz, 270 W limit, mining on Kryptex. Each miner ran 7 minutes twice, in alternating order (A B C A B C), miner-reported hashrate averaged from minute 2 on. A single small sample, not a full benchmark suite:
 
@@ -46,7 +69,7 @@ One card (our RTX 5070 Ti), lock 3000 MHz, +499 MHz, memory 810 MHz, 270 W limit
 
 Compare miners over **at least an hour**, using your pool's credited hashrate. The first few minutes swing a lot with luck.
 
-## Long runs
+### Long runs
 
 **3-card rig** (2× RTX 5060 Ti + RTX 5060) on **RulMiner 3.0.0**, one continuous run:
 
@@ -60,16 +83,16 @@ Compare miners over **at least an hour**, using your pool's credited hashrate. T
 
 The same rig on 3.1 (lock 3100 MHz, +400 MHz) runs about 318-320 TH/s at ~437 W. Long 3.1 runs will be added here.
 
-## How we tune (and how to start)
+### How we tune (and how to start)
 
 1. Start at **stock**, then add core offset in +25 MHz steps until speed stops rising or errors appear.
 2. **Lock the core clock** a little under the card's boost clock. With the offset this runs the same speed at lower voltage (an undervolt).
 3. **Lower the power limit** to 85-90% and check that speed holds.
 4. Keep the card **under ~72 °C** for long runs. Raise fans before raising power.
 
-Or just click **Find my best settings** in RulMiner's tuner: it tests a few combinations on each card and shows the fastest and the most efficient.
+Or just click **Find my best settings** (full app only) in RulMiner's tuner: it tests a few combinations on each card and shows the fastest and the most efficient.
 
-## Method
+### Method
 
 - Kernel comparisons and power tests: RulMiner's built-in 60-second benchmark, clocks and power sampled with nvidia-smi from second 20 on; the official-verifier self-test passed at every tuned point.
 - Miner comparison and summary speeds: real pool mining, miner-reported hashrate; power is the card's reported board power (nvidia-smi / NVML), not wall power.
