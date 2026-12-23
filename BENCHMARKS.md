@@ -27,7 +27,7 @@ Windows 11, NVIDIA 621.x drivers, HeroMiners, INT8 Pearl. Speed is what the mine
 Mining Pearl on the Kryptex pool, RulMiner 3.1.0, Windows 11, NVIDIA 621.x drivers.
 ### What changed in 3.1
 
-RulMiner 3.1 runs a new hand-written kernel on RTX 50-series cards (based on llmjob's open-source sm_120 fold, MIT license; see THIRD-PARTY-LICENSES.txt). Every result it produces is still checked against Pearl's official verifier before a share is sent. Same card, same settings, 60-second benchmarks:
+RulMiner 3.1 runs a new kernel on RTX 50-series cards (open-source credits are in THIRD-PARTY-LICENSES.txt in the download). Every result it produces is still checked against Pearl's official verifier before a share is sent. Same card, same settings, 60-second benchmarks:
 
 | RTX 5070 Ti setting | 3.0 kernel | 3.1 kernel | Gain |
 |---|---|---|---|
@@ -36,7 +36,7 @@ RulMiner 3.1 runs a new hand-written kernel on RTX 50-series cards (based on llm
 | No clock lock, 250 W | 183.5 TH/s | 192.4 TH/s | +4.9% |
 | Lock 3000 MHz, +499 MHz, memory 810 MHz | 201.9 TH/s | 212.7 TH/s | +5.4% |
 
-The new kernel reaches about 99% of the card's INT8 tensor throughput at its clock (tensor operations per clock × number of SMs; the 3.0 kernel reached 94%), so speed now follows the core clock almost exactly. On our 3-card 5060 Ti / 5060 rig the gain was about +4%.
+On our 3-card 5060 Ti / 5060 rig the gain was about +4%.
 
 ### Summary (miner-reported speed, RulMiner 3.1)
 
