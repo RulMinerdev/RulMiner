@@ -1,110 +1,100 @@
 # RulMiner
 
-**Pearl (PRL) GPU miner for NVIDIA RTX 50-series (Blackwell) cards. Windows and HiveOS/Linux. 0.5% dev fee. Built-in card tuning.**
+**Pearl (PRL) GPU miner for NVIDIA RTX 50-series (Blackwell) cards. Windows and HiveOS / Linux. 0.5% dev fee.**
 
-![Windows](https://img.shields.io/badge/Windows-10%2F11-blue) ![HiveOS](https://img.shields.io/badge/HiveOS%20%2F%20Linux-Ubuntu%2022.04%2B-orange) ![NVIDIA](https://img.shields.io/badge/NVIDIA-RTX%2050--series-76b900) ![Fee](https://img.shields.io/badge/dev%20fee-0.5%25-red) [![Discord](https://img.shields.io/badge/Discord-join-5865F2?logo=discord&logoColor=white)](https://discord.gg/bYCbn25QGA)
+![Windows](https://img.shields.io/badge/Windows-10%2F11-blue) ![HiveOS](https://img.shields.io/badge/HiveOS%20%2F%20Linux-custom%20miner-orange) ![NVIDIA](https://img.shields.io/badge/NVIDIA-RTX%2050--series-76b900) ![Fee](https://img.shields.io/badge/dev%20fee-0.5%25-red) [![Discord](https://img.shields.io/badge/Discord-join-5865F2?logo=discord&logoColor=white)](https://discord.gg/bYCbn25QGA)
 
-**Help, tuning tips and Pearl chat: [join the RulMiner Discord](https://discord.gg/bYCbn25QGA).**
+Website: **[rulminer.com](https://rulminer.com)** · Help, tuning tips and Pearl chat: **[RulMiner Discord](https://discord.gg/bYCbn25QGA)**
 
 ## Download
 
-Get the latest `RulMiner-x.y.z-windows.zip` (Windows) or `rulminer-x.y.z.tar.gz` (HiveOS / Linux) from the **[Releases](../../releases)** page. **Only download from this page.** Modified "no fee" copies often contain malware. Official builds check their own signature at start.
+| Your system | Version | File |
+|---|---|---|
+| **Windows 10 / 11** | 3.6.0 | [`RulMiner-Lite-3.6.0.zip`](https://github.com/RulMinerdev/RulMiner/releases/download/v3.6.0/RulMiner-Lite-3.6.0.zip) |
+| **HiveOS / Linux** | 3.5.0 | [`rulminer-3.5.0.tar.gz`](https://github.com/RulMinerdev/RulMiner/releases/download/v3.5.0/rulminer-3.5.0.tar.gz) (use the link as the install URL) |
 
-## Quick start
+**Only download from this GitHub page.** Modified "no fee" copies often contain malware. The checksum is on each [release page](../../releases), and the engine checks its own signature at start.
+
+## Quick start: Windows
 
 1. Install a current NVIDIA driver.
-2. Unzip anywhere and run **RulMiner.exe**. Click **Yes** when Windows asks for permission (only needed for card tuning).
-3. Paste your **Pearl wallet** (or Kryptex account) and a worker name, pick a mode, done.
+2. Unzip the folder anywhere, for example `C:\RulMiner-Lite`.
+3. Right-click `RulMiner-Lite.bat`, choose **Edit**, and fill in three lines:
+   - **WALLET**: your Pearl wallet (`prl1...`), or your Kryptex account (`krx...`) to be paid in Bitcoin
+   - **WORKER**: a name for this PC
+   - **POOL**: Kryptex is already set. For HeroMiners or LuckyPool, put `rem ` in front of the Kryptex line and remove `rem ` in front of the pool you want. A `krx...` account works only with Kryptex.
+4. Save, then double-click `RulMiner-Lite.bat`. Windows asks for administrator if you set a TUNE line or have an RTX 5070, 5070 Ti, 5080 or 5090. Close the window to stop.
 
-Modes: **Kryptex PPS+ (Pearl or Bitcoin payout)**, **HeroMiners / LuckyPool**, **Solo** (you get the whole block, but only when your cards find one), or **Quantus** (second coin on Kryptex, paid in Bitcoin).
+**You set the clocks.** Fill in a TUNE line for each card (`README-LITE.txt` shows how to start low and what our cards run), or use your own tool. Without a tune your card runs at its normal clocks and mines slower than the speeds below. **Tuning is an overclock / undervolt: a card that can't hold it can freeze the screen or the whole PC, more than once, and you can lose unsaved work in other apps.**
 
-**HiveOS:** flight sheet with Miner = Custom, installation URL = the `rulminer-x.y.z.tar.gz` link from Releases, hash algorithm `pearlhash`, your wallet and pool as usual. Needs NVIDIA driver 570+ with the open kernel modules (`nvidia-driver-update`). Full steps in the README inside the archive. Built and tested on HiveOS; mmpOS and plain Ubuntu 22.04+ should work (untested, reports welcome).
+**RTX 5070, 5070 Ti, 5080 and 5090:** Lite lowers a second voltage by 15 mV while it mines, whatever clocks you run. It is experimental, we have only tried it on one RTX 5070 Ti, and it can cause the same trouble on a card without the headroom. To turn it off, set `set "POWERSAVE="` in the same file. 15 leaves some headroom. Want fewer watts? `set "POWERSAVE=20"` goes to 20 mV, the most Lite allows: about 3 W less than 15 on our card. It runs fine at 20, but it is closer to the 25 where that card crashed. Everything else is explained in `README-LITE.txt` in the folder.
+
+## Quick start: HiveOS
+
+1. RTX 50 cards need NVIDIA driver 570 or newer with the **open** kernel modules: `nvidia-driver-update --open --force 580.173.02`, then reboot.
+2. Make a flight sheet: Coin PRL, Miner = **Custom**, miner name `rulminer`, hash algorithm `pearlhash`, wallet and worker template `%WAL%`, your pool URL, and this installation URL:
+
+   `https://github.com/RulMinerdev/RulMiner/releases/download/v3.5.0/rulminer-3.5.0.tar.gz`
+3. **Before the miner starts for the first time**, set your clocks and fans in HiveOS's OC profile. RulMiner does not change them on Linux. Don't start with the numbers in the table below. A careful start for an RTX 5060 Ti is core lock 3100, offset +450, memory lock 810, fans 75%; start lower on other models. To change the memory lock later, stop the miner first: changing it while a card mines has crashed the driver on our cards.
+
+Full steps are on the [3.5.0 release page](https://github.com/RulMinerdev/RulMiner/releases/tag/v3.5.0) and in the README inside the archive. Tested on one HiveOS rig (5x RTX 5060 Ti). Other Linux systems are untested.
 
 ## Why RulMiner
 
-- **0.5% fee**, lower than SRBMiner-Multi, BzMiner, PeakMiner and Kobold (2%) and OneZeroMiner (1%); some Pearl miners charge 0%. You mine 49 minutes 45 seconds, then 15 seconds for the developer on the same pool. A badge shows during those 15 seconds. You keep 100% of any block you find on your own time.
-- **Card tuning built in** (Windows). Per-card clock offset, clock lock, memory clock, power limit and fans, with safe limits. Every card goes back to stock when you close RulMiner. No Afterburner needed.
-- **Freeze protection.** If a too-high offset freezes a card, RulMiner notices within seconds and restarts. On Windows it comes back at stock clocks and keeps mining on its own; on HiveOS the restart uses your OC profile.
-- **Find my best settings.** Tests a few settings on each card (about 70 s each: a speed run, then a check that every result is still correct at that setting) and shows the fastest and the most efficient.
-- **One window dashboard.** Speed, accepted shares, temps, power, efficiency, luck, earnings estimate.
-- **Safety first.** Stops a card at its temperature limit (80 °C default).
+- **0.5% dev fee.** You mine 3 hours 19 minutes, then 1 minute goes to the developer, on the pool you are mining on. The window shows when it starts and ends. A fee minute that can't run is skipped and never made up later.
+- **Your own tuning** (Windows). One TUNE line per card: offset, core lock, memory lock, fan, power limit. No Afterburner needed. Cards go back to stock when you close the window.
+- **Automatic tuning, if you want it** (Windows, off by default). For the RTX 5060, 5060 Ti and 5070 Ti: `set "AUTOTUNE=1"`. If a card has trouble, it goes a step lower and remembers it.
+- **Keeps running.** It restarts itself after a crash or a frozen card (up to 3 times), and moves to your backup pools if your pool goes down.
+- **Watches the heat.** A card at 80 °C pauses and mines again once it is 10 °C cooler. The other cards keep going.
+- **Prepared for Pearl's FP8 fork, not yet tested on a real FP8 pool.** When your pool sends its first FP8 job, RulMiner is built to switch by itself. A low memory lock makes FP8 slower: on Windows, close Lite and start it again after the switch; on HiveOS, stop the miner, clear the memory lock in your OC profile, then start it again. The pools have not published the FP8 format yet.
+- **Stats for your own tools.** An optional JSON page on your own PC, without your wallet in it.
 
-## New in 3.3.2 (Windows)
+## Speeds on our own cards
 
-- **A little faster**: RTX 5070 Ti at the same clock, **212.69 → 213.07 TH/s** on the built-in benchmark.
-- **Less wasted work** at new blocks and pool job changes. It doesn't show in a benchmark but adds up when mining live.
-- **Layout menu**: Cockpit, Hero, Sidebar, Mini and Fleet, plus a shorter top bar.
-- **Fleet View** (off until you turn it on): all your RulMiner PCs on your home network in one window, plus Kryptex per-worker numbers. View-only. See the FAQ for what it opens.
-- **Smoother fee switch**: same 0.5% fee, and your own pool connection no longer drops at the switch. The fee count survives a restart.
-- **Freeze recovery fixed**: after a freeze RulMiner comes back at stock clocks by itself, even after a slow restart.
+Windows, RulMiner Lite 3.6.0, HeroMiners, tuned clocks, 75-80% fans. Speed and power as the miner and the cards report them.
 
-Linux/HiveOS stays on 3.3.0 for now.
-
-## New in 3.3
-
-- **Freeze protection**: a frozen card (100% busy, no work finished, no error) is caught within seconds and RulMiner restarts. On Windows it comes back at stock clocks, resumes your mode, and keeps that card's saved tune off until you save a lower one; on HiveOS the restart uses your OC profile. 3 freezes in 5 minutes and it stops and tells you. Frozen cards show "Stalled" and 0 TH/s, never an old number. (Tested with forced freezes; a real driver-level freeze wasn't reproduced.)
-- **Tune cards fixed**: memory clock set first and only while not mining (it could reset the driver on some cards), offsets checked after writing, a blank power field leaves your limit alone.
-- **HiveOS / Linux build**: HiveOS custom miner, same speed as Windows on our 4-card rig (~431 TH/s).
-- **Quantus (QTC)** as a second coin on Kryptex, same 0.5% fee.
-- Easier-to-read amber dashboard numbers.
-
-## New in 3.2
-
-- **Dev fee cut in half to 0.5%**, taken as 15 seconds every 50 minutes.
-- **Pause while gaming** (one-card PCs, off by default): mining pauses when a game uses your card, and comes back 60 s after it closes.
-- **Back to stock**: one button puts every card on stock clocks and keeps mining.
-- **Ready for Pearl's FP8 fork**: when FP8 jobs arrive, RulMiner stops cleanly and puts your cards back to stock instead of reconnecting forever.
-
-## New in 3.1
-
-A new hand-written kernel for RTX 50-series cards: **+4.6% to +5.4% on our RTX 5070 Ti** (about +4% on our 5060 Ti / 5060 rig) at the same clock and power as 3.0 (based on llmjob's open-source sm_120 fold, MIT license). Every result is still checked against Pearl's official verifier before a share is sent. Nothing to set up: it's on by default.
-
-**What's next:** ⚡ more hashes per watt (closing the power gap to the most efficient miner) and 🧪 the FP8 version for Pearl's PIP-3 fork, which has already mined blocks accepted on Pearl's FP8 testnet2 (blocks 150,516 and 150,521).
-
-## Measured speeds (miner-reported, our own cards, RulMiner 3.1)
-
-| Card | Speed | Power | Settings |
+| Card | Speed | Card power | Settings |
 |---|---|---|---|
-| RTX 5070 Ti | ~197 TH/s | 270 W | stock clocks, 270 W limit |
-| RTX 5070 Ti | ~212.5 TH/s | ~245 W | lock 3000, +499 MHz, memory 810 |
-| RTX 5060 Ti | ~110 TH/s | ~147 W | lock 3100, +400 MHz |
-| RTX 5060 | ~94.5 TH/s | 145 W | lock 3100, +400 MHz |
+| RTX 5070 Ti | 213.1 TH/s | 232 W | lock 3000, +475, memory 810 |
+| RTX 5060 Ti | around 115 TH/s, depending on your clocks | 129-156 W | lock 3130, +475, memory 7001 |
+| RTX 5060 | 95.3 TH/s | 131 W | lock 3130, +475, memory 7001 |
 
-The tuned rows are our own cards; offsets this high aren't safe on every chip. Start lower, or let **Find my best settings** test yours.
+On 3.5.0 the same RTX 5070 Ti made 212.5 TH/s at 242 W, at the same clocks. Yours depends on the card, the clocks and the cooling, and not every card can hold +475. More in **[BENCHMARKS.md](BENCHMARKS.md)**.
 
-**Versus other miners** (RTX 5070 Ti, same clocks, back-to-back runs): RulMiner 212.5 TH/s, SRBMiner 3.8.9 213.6 TH/s, PeakMiner 2.2.08rc3 211.7 TH/s. Those runs were with RulMiner 3.1. After fees (RulMiner now 0.5%, SRBMiner and PeakMiner 2%) that works out to about 1% more net hashrate than SRBMiner and about 2% more than PeakMiner on that card; this is fee math on the same runs, not a new measurement. SRBMiner draws about 14 W less (6.4% more TH/s per watt). One card, short back-to-back runs; details in BENCHMARKS.md.
+## New in 3.6.0 (Windows)
 
-Full results, power tests and long runs: **[BENCHMARKS.md](BENCHMARKS.md)**. Your numbers depend on card, cooling, driver and settings. Compare miners with your pool's credited hashrate over an hour or more, not the first few minutes (early share counts are mostly luck).
+- RTX 5070 Ti: less power and a little faster at the same clocks. RTX 5060 and 5060 Ti: a little faster.
+- Automatic tuning, optional, off by default.
+- Power save (experimental) for the RTX 5070, 5070 Ti, 5080 and 5090: a second voltage runs 15 mV lower, on by default. We have only tried it on one RTX 5070 Ti. To turn it off: `set "POWERSAVE="`.
+- Shares are sent the moment they are found.
+- About how much your cards earn per day, on screen.
+
+Older versions: see the [release list](../../releases).
 
 ## FAQ
 
-**Windows says "Windows protected your PC".** RulMiner isn't signed with a paid certificate yet. Click **More info → Run anyway**. Official builds check their own signature at start; only download from this page.
+**Windows says "Windows protected your PC".** RulMiner has no paid Windows certificate yet. If you downloaded it from this page, click **More info**, then **Run anyway**.
 
-**My antivirus flags it.** Every GPU miner gets flagged at some point because malware sometimes hides miners. Download only from this page; if you trust it, add an exclusion for the RulMiner folder.
+**My antivirus flags it.** Some versions were flagged by Microsoft Defender as "Bearfoos.A!ml", a machine-learning guess that can hit unsigned mining programs. Download only from this page and compare the zip's SHA-256 with the one on the release page before you decide to allow it. To see your zip's SHA-256, open PowerShell in its folder and run `Get-FileHash .\RulMiner-Lite-3.6.0.zip`.
 
-**Where are my settings?** `%LOCALAPPDATA%\RulMiner` on Windows, `~/.local/state/RulMiner` on Linux (never inside the HiveOS miner folder, which HiveOS wipes on reinstall).
+**Why does it ask for administrator?** To set clocks, fans, the power limit and voltage. Without tuning and power save, mining does not need it. `Start-with-Windows.bat` (optional) also asks once.
 
-**What does RulMiner connect to?**
-- **The pool you pick**, to mine (for Quantus: Kryptex's Quantus pool). LuckyPool's connection is unencrypted (its encrypted port uses a certificate Windows doesn't trust, and RulMiner never turns certificate checks off); the others use TLS.
-- **That same pool's stats page** (Kryptex, HeroMiners or LuckyPool), for the dashboard's "pool credited" numbers. It sends your wallet or account address, which that pool already has from your login. Turn it off with `RULMINER_NO_POOL_STATS=1`.
-- **The Pearl price** from Coinbase (CoinGecko as backup), every 2 minutes, for the earnings estimate. Nothing about you is sent. Turn it off with `RULMINER_NO_PRICE=1`.
-- **Only if you turn on Fleet View** (Windows, 3.3.2+): your other RulMiner PCs on the same home network (UDP port 4782 to find them, TCP port 4781 for view-only answers to PCs with your pairing code). Off by default; with it off nothing is opened to your network. When Windows Firewall asks, allow **Private** networks only. The numbers aren't encrypted, so only use it on a network you trust.
+**What does it connect to?** (Windows Lite)
+- Your pool, and your backup servers if you set them. In the fee minute it opens a second connection to that same pool.
+- GitHub, to see if a newer version is out. Lite tells you, but never installs anything by itself.
+- Coinbase (CoinGecko as backup) for Pearl's price and WhatToMine for Pearl's block reward and difficulty.
+- Your pool's own stats page, for your worker's numbers. It uses your wallet or account name, which that pool already has.
 
-Nothing else: no telemetry, no update checks, no web fonts.
+Apart from your pool, none of them get your wallet. To turn off everything except your pool, add these two lines under the API line: `set "RULMINER_OFFLINE=1"` (price and stats pages) and `set "RULMINER_NO_UPDATE_CHECK=1"` (GitHub).
 
-**Does the fee connect to anything of mine?** No. During the 15-second fee window your miner sends work to the same pool, credited to the developer's wallet address. Nothing else.
+**Which cards work?** NVIDIA RTX 50-series only. No AMD, no older NVIDIA cards. We tested the RTX 5060, 5060 Ti and 5070 Ti.
 
-**Does RulMiner tune my cards on HiveOS?** No. On Linux RulMiner never changes clocks, power or fans: HiveOS applies your OC profile and would overwrite it. The README in the archive lists the settings we run on our own rig as a starting point. Freeze protection still works there: HiveOS restarts the miner (on the same OC profile, so lower the offset), and after 3 freezes in 5 minutes RulMiner stays stopped until you restart it.
+**Can I leave a card out?** Yes. Put its number on the EXCLUDE line of `RulMiner-Lite.bat`.
 
-**AMD / older NVIDIA?** No. RulMiner targets RTX 50-series (Blackwell) only. On a PC with other cards too, RulMiner logs the cards it can't use and keeps mining on the rest.
+**Will HiveOS get 3.6.0?** Not yet. HiveOS and Linux stay on 3.5.0 for now.
 
-**Can I leave a card out?** Yes: add `set "RULMINER_EXCLUDE_GPUS=1"` (comma-separated card numbers, e.g. `1,3`) near the top of `start-rulminer.bat`. If one card stops (too hot, a wrong result, or it can't start), the other cards keep mining.
-
-**Which NVIDIA driver?** Windows: a current one (we test on 621.x). Linux/HiveOS: 570 or newer with the open kernel modules. The 3.1 kernel is built with a recent CUDA toolkit; on a driver too old to load it, the card keeps mining with a built-in fallback kernel that's about 3% slower than 3.0. RulMiner's log (%LOCALAPPDATA%\RulMiner\logs) shows "rotation_fold_refused" when that happens. Updating the driver fixes it.
-
-**Pearl FP8 fork (PIP-3)?** Pearl plans a mining change (FP8). When it activates, every miner needs an update. From 3.2, RulMiner notices FP8 jobs, stops cleanly and puts your cards back to stock. The FP8 version of RulMiner will ship here once the fork date is set.
+**What happened to the full app with the dashboard?** Its last version is 3.3.5. New versions are Windows Lite and HiveOS / Linux.
 
 ## License
 
-RulMiner is free to use under the terms in `LICENSE.txt` (no modified or redistributed builds). Third-party notices: `THIRD-PARTY-LICENSES.txt`.
-
+RulMiner is free to use under the terms in `LICENSE.txt` (no modified or redistributed builds). Third-party notices are in `THIRD-PARTY-LICENSES.txt`. Both files are in every download.
