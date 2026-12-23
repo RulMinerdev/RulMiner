@@ -27,7 +27,7 @@ Website: **[rulminer.com](https://rulminer.com)** · Help, tuning tips and Pearl
 
 **You set the clocks.** Fill in a TUNE line for each card (`README-LITE.txt` shows how to start low and what our cards run), or use your own tool. Without a tune your card runs at its normal clocks and mines slower than the speeds below. **Tuning is an overclock / undervolt: a card that can't hold it can freeze the screen or the whole PC, more than once, and you can lose unsaved work in other apps.**
 
-**RTX 5070, 5070 Ti, 5080 and 5090:** Lite lowers a second voltage by 15 mV while it mines, whatever clocks you run. It is experimental, we have only tried it on one RTX 5070 Ti, and it can cause the same trouble on a card without the headroom. To turn it off, set `set "POWERSAVE="` in the same file. 15 leaves some headroom. Want fewer watts? `set "POWERSAVE=20"` goes to 20 mV, the most Lite allows: about 3 W less than 15 on our card. It runs fine at 20, but it is closer to the 25 where that card crashed. Everything else is explained in `README-LITE.txt` in the folder.
+**RTX 5070, 5070 Ti, 5080 and 5090:** power save is on by default, whatever clocks you run. It is experimental, we have only tried it on one RTX 5070 Ti, and a card that can't hold it can crash or freeze the PC, so save your work first. To turn it off, set `set "POWERSAVE="` in the same file. `README-LITE.txt` in the download has the settings.
 
 ## Quick start: HiveOS
 
@@ -65,7 +65,7 @@ On 3.5.0 the same RTX 5070 Ti made 212.5 TH/s at 242 W, at the same clocks. Your
 
 - RTX 5070 Ti: less power and a little faster at the same clocks. RTX 5060 and 5060 Ti: a little faster.
 - Automatic tuning, optional, off by default.
-- Power save (experimental) for the RTX 5070, 5070 Ti, 5080 and 5090: a second voltage runs 15 mV lower, on by default. We have only tried it on one RTX 5070 Ti. To turn it off: `set "POWERSAVE="`.
+- Power save (experimental) for the RTX 5070, 5070 Ti, 5080 and 5090, on by default. We have only tried it on one RTX 5070 Ti. To turn it off: `set "POWERSAVE="`.
 - Shares are sent the moment they are found.
 - About how much your cards earn per day, on screen.
 
